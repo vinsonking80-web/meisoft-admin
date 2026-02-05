@@ -1,0 +1,220 @@
+@import "_variables";
+
+// 生成padding
+each(@padding-size, {
+  .pd-@{value} {
+    padding: @value*1px;
+  }
+  .pd-t-@{value} {
+    padding-top: @value*1px;
+  }
+  .pd-r-@{value} {
+    padding-right: @value*1px;
+  }
+  .pd-b-@{value} {
+    padding-bottom: @value*1px;
+  }
+  .pd-l-@{value} {
+    padding-left: @value*1px;
+  }
+  .pd-lr-@{value} {
+    padding-left: @value*1px;
+    padding-right: @value*1px;
+  }
+  .pd-tb-@{value} {
+    padding-top: @value*1px;
+    padding-bottom: @value*1px;
+  }
+});
+
+// 生成margin
+each(@margin-size, {
+  .mg-@{value} {
+    margin: @value*1px;
+  }
+  .mg-t-@{value} {
+    margin-top: @value*1px;
+  }
+  .mg-r-@{value} {
+    margin-right: @value*1px;
+  }
+  .mg-b-@{value} {
+    margin-bottom: @value*1px;
+  }
+  .mg-l-@{value} {
+    margin-left: @value*1px;
+  }
+  .mg-lr-@{value} {
+    margin-left: @value*1px;
+    margin-right: @value*1px;
+  }
+  .mg-tb-@{value} {
+    margin-top: @value*1px;
+    margin-bottom: @value*1px;
+  }
+});
+
+each(@base-color, {
+  .bg-@{key} {
+    background-color: @value;
+  }
+})
+
+// flex布局
+.hor() {
+  display: flex;
+  flex-flow: row;
+  flex-wrap: nowrap;
+}
+
+// hor-水平方向-垂直方向
+.hor-center-center() {
+  .hor();
+  justify-content: center;
+  align-items: center;
+}
+
+.hor-stretch-center() {
+  .hor();
+  justify-content: stretch;
+  align-items: center;
+}
+
+.hor-stretch-start() {
+  .hor();
+  justify-content: stretch;
+  align-items: flex-start;
+}
+
+.hor-between-center() {
+  .hor();
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hor-around-center() {
+  .hor();
+  justify-content: space-around;
+  align-items: center;
+}
+
+.hor-start-center() {
+  .hor();
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.hor-start-start() {
+  .hor();
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.hor-end-center() {
+  .hor();
+  justify-content: flex-end;
+  align-items: center;
+}
+
+// 垂直排列
+.ver {
+  display: flex;
+  flex-direction: column;
+}
+
+// ver-水平方向-垂直方向
+.ver-center-center {
+  .ver;
+  align-items: center;
+  justify-content: center;
+}
+
+.ver-center-between {
+  .ver;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ver-center-end {
+  .ver;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ver-start-center {
+  .ver;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.ver-start-between {
+  .ver;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+// 折行排列
+.wrap {
+  display: flex;
+  flex-flow: row;
+  flex-wrap: wrap;
+}
+
+.wrap-between-center {
+  .wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wrap-start-center {
+  .wrap;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.wrap-around-center {
+  .wrap;
+  justify-content: space-around;
+  align-items: center;
+}
+
+// ant-input点边框
+.ant-input-dash() {
+  &.ant-input {
+    border-style: dashed;
+    border-color: transparent;
+    box-shadow: none;
+
+    &:hover {
+      border-color: #40a9ff;
+      box-shadow: unset;
+    }
+  }
+}
+
+// ant表单只读样式
+.ant-form-readonly() {
+  &.ant-input {
+    border-color: @border-color-base;
+    box-shadow: unset;
+  }
+
+  .ant-checkbox,
+  .ant-radio {
+    &-inner {
+      border-color: @border-color-base !important;
+      box-shadow: unset !important;;
+    }
+  }
+}
+
+// 清除浮动
+.clearfix() {
+  &:before, &:after {
+    content: " ";
+    display: table;
+  }
+  &:after {
+    clear: both;
+  }
+}

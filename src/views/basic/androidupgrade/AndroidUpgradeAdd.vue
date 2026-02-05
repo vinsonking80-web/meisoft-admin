@@ -1,0 +1,158 @@
+<template>
+  <div>
+    <a-modal
+      title="Android升级信息新建"
+      style="top: 100px;"
+      :width="800"
+      :destroyOnClose="true"
+      :confirm-loading="loading"
+      v-model="localVisible"
+      @ok="handleOk">
+      <a-form :form="form" class="form">
+
+        <a-row class="form-row" :gutter="8">
+          <a-col :span="12">
+            <a-form-item
+              :labelCol="labelCol"
+              :wrapperCol="wrapperCol"
+              label="版本名称"
+            >
+              <a-input
+                placeholder="请输入版本名称"
+                v-decorator="['name',{rules: [{ required: true, message: '请输入版本名称'}]}]" />
+            </a-form-item>
+          </a-col>
+          <a-col :span="12">
+            <a-form-item
+              :labelCol="labelCol"
+              :wrapperCol="wrapperCol"
+              label="版本序号"
+            >
+              <a-input
+                placeholder="请输入版本号"
+                v-decorator="['number',{rules: [{ required: true, message: '请输入版本序号'}]}]" />
+            </a-form-item>
+          </a-col>
+        </a-row>
+        <a-row class="form-row" :gutter="8">
+          <a-col :span="12">
+            <a-form-item
+              :labelCol="labelCol"
+              :wrapperCol="wrapperCol"
+              label="应用类型"
+            >
+              <a-select v-decorator="['type', {rules: [{ required: true, message: '请选择应用类型' }]}]" placeholder="请选择应用类型">
+                <a-select-option value="1">司机端</a-select-option>
+                <a-select-option value="2">货主端</a-select-option>
+                <a-select-option value="3">专线端</a-select-option>
+                <a-select-option value="4">内部端</a-select-option>
+              </a-select>
+            </a-form-item>
+          </a-col>
+          <a-col :span="12">
+            <a-form-item
+              :labelCol="labelCol"
+              :wrapperCol="wrapperCol"
+              label="强制更新"
+            >
+              <a-select v-decorator="['isForce', {rules: [{ required: true, message: '请选择强制更新' }]}]" placeholder="请选择强制更新">
+                <a-select-option value="1">是</a-select-option>
+                <a-select-option value="0">否</a-select-option>
+              </a-select>
+            </a-form-item>
+          </a-col>
+        </a-row>
+        <a-row class="form-row" :gutter="8">
+          <a-col :span="12">
+            <a-form-item
+              :labelCol="labelCol"
+              :wrapperCol="wrapperCol"
+              label="版本描述"
+            >
+              <a-textarea rows="5" v-decorator="['descr', {rules: [{ required: true, message: '请输入版本描述' }]}]" />
+            </a-form-item>
+          </a-col>
+        </a-row>
+        <a-row class="form-row" :gutter="8">
+          <a-col :span="24">
+            <upload-in-form
+              prop="attach"
+              label="APP上传"
+              listType="picture-card"
+              pictureSize="small"
+              :includesFileSuffix="['apk']"
+              :maxFileNum="1"
+              :maxFileSize="104857600"
+              required
+            />
+          </a-col>
+        </a-row>
+      </a-form>
+    </a-modal>
+  </div>
+</template>
+
+<script>
+import { saveAndroidUpgrade } from '@/api/basic/androidupgrade'
+import UploadInForm from '@/views/components/upload/UploadInForm'
+import { attachsToString } from '@/utils/util'
+
+export default {
+  name: 'AxisAdd',
+  components: {
+    UploadInForm
+  },
+  data () {
+    return {
+      labelCol: {
+        xs: { span: 24 },
+        sm: { span: 5 }
+      },
+      wrapperCol: {
+        xs: { span: 24 },
+        sm: { span: 12 }
+      },
+      buttonCol: {
+        wrapperCol: {
+          xs: { span: 24 },
+          sm: { span: 12, offset: 5 }
+        }
+      },
+      form: this.$form.createForm(this),
+      loading: false,
+      localVisible: false
+    }
+  },
+  methods: {
+    close () {
+      this.localVisible = false
+      this.$emit('handleOk')
+    },
+    open() {
+      this.localVisible = true
+    },
+    handleOk () {
+      const { form: { validateFields } } = this
+      validateFields((err, values) => {
+        if (!err) {
+          this.loading = true
+          if (typeof values.attach === 'object') {
+            values.attach = attachsToString(values.attach)
+          }
+          saveAndroidUpgrade(values).then(res => {
+            this.$notification.success({
+              message: '成功',
+              description: `Android升级保存成功`
+            })
+            this.close()
+          }).catch(err => {
+            console.log('saveAndroidUpgrade catch ', err)
+          }).finally(() => {
+            this.loading = false
+          })
+        }
+      })
+    }
+  }
+}
+</script>

@@ -1,0 +1,257 @@
+@import "_variables";
+@import "_mixins";
+
+// 动画
+.slide-fade-enter-active {
+  transition: all .2s ease;
+}
+.slide-fade-leave-active {
+  transition: all .2s cubic-bezier(1.0, 0.5, 0.8, 1.0);
+}
+.slide-fade-enter, .slide-fade-leave-to {
+  transform: translateX(10px);
+  opacity: 0;
+}
+
+.hor-between-center {
+  .hor-between-center();
+}
+
+.hor-center-center {
+  .hor-center-center();
+}
+
+.pro-table {
+  &.nowrap {
+    td {
+      white-space: nowrap;
+    }
+  }
+  &.ellipsis {
+    .ant-table-scroll table {
+      width: 100%;
+    }
+    td, th {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  &.fixed {
+    table {
+      table-layout: fixed;
+    }
+  }
+  &.picture-preview {
+    .ant-upload-list-picture-card {
+      .ant-upload-list-item {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.pro-button-group {
+  .ant-btn+.ant-btn {
+    margin-left: 8px;
+  }
+}
+
+.pro-card + .pro-card {
+  margin-top: 24px;
+}
+
+.pro-form-item-detail {
+  .ant-form-item {
+    margin-bottom: 0;
+    .ant-form-item-label {
+      color: rgba(0, 0, 0, 0.85);
+      display: table-cell;
+      line-height: 20px;
+      margin-right: 8px;
+      padding-bottom: 16px;
+      white-space: nowrap;
+      width: auto;
+    }
+
+    .ant-form-item-control-wrapper {
+      color: rgba(0, 0, 0, 0.65);
+      display: table-cell;
+      min-height: 22px;
+      line-height: 22px;
+      padding-bottom: 16px;
+      .ant-form-item-control {
+        line-height: inherit;
+      }
+    }
+  }
+}
+
+.form-item-margin-0 {
+  .ant-form-item {
+    margin-bottom: 0;
+  }
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.pro-carousel {
+  &.ant-carousel {
+    .slick-slide {
+      text-align: center;
+      overflow: hidden;
+      img {
+        margin: 0 auto;
+        width: auto;
+        height: 500px;
+      }
+    }
+    .custom-slick-arrow {
+      width: 30px;
+      height: 30px;
+      font-size: 30px;
+      color: rgba(0, 0, 0, 0.8);
+      opacity: 0.5;
+      &:before {
+        display: none;
+      }
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+.pre-wrap {
+  white-space: pre-wrap;
+}
+
+.amap-logo{
+  display: none!important;
+}
+.amap-copyright{
+  opacity:0;
+}
+
+/**
+ * 地图相关
+ */
+
+.user {
+
+  // 用户标记
+  &-marker {
+    width: 48px;
+    height: 66px;
+    background: url("~@/assets/images/map-point-box.png") center no-repeat;
+    background-size: 48px 66px;
+    text-align: center;
+    position: relative;
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      margin-top: 3px;
+    }
+  }
+
+  // 用户信息窗口
+  &-info-window {
+    background: #FFFFFF;
+    border: 1px solid #0F7E46;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.16);
+    border-radius: 4px;
+
+    &_content {
+      padding: 10px 20px;
+      line-height: 20px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #333333;
+      text-align: left;
+      cursor: auto;
+    }
+
+    &_title {
+      cursor: pointer;
+      width: 132px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      font-size: 11px;
+      color: #FFFFFF;
+      background: #0F7E46;
+    }
+
+    &_close {
+      cursor: pointer;
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      color: #c3c3c3;
+      text-decoration: none;
+      font: 700 14px/12px Tahoma,Verdana,sans-serif;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      .hor-center-center;
+      user-select: none;
+      transition: background-color .2s ease-in;
+
+      &:hover {
+        background: #eaeaea;
+      }
+    }
+
+    &::after {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 100%);
+      content: "";
+      height: 0;
+      width: 0;
+      border-top: 8px solid #0F7E46;
+      border-left: 12px dashed transparent;
+      border-right: 12px dashed transparent;
+    }
+  }
+
+  // 用户信息窗口
+  &-polyline-window {
+    background: #FFFFFF;
+    border: 1px solid #0F7E46;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.16);
+    border-radius: 4px;
+
+    &_content {
+      padding: 5px 10px;
+      line-height: 20px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #333333;
+      text-align: left;
+      cursor: auto;
+    }
+
+    &::after {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 100%);
+      content: "";
+      height: 0;
+      width: 0;
+      border-top: 8px solid #0F7E46;
+      border-left: 12px dashed transparent;
+      border-right: 12px dashed transparent;
+    }
+  }
+}
